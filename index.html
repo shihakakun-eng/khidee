@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ขี่ดีมีแต้ม</title>
+<meta name="claude:search" content="เกมสอนกฎจราจรไทยแบบพิกเซลอาร์ตสไตล์เกม JRPG ยุคคลาสสิก ผู้เล่นขี่มอเตอร์ไซค์บนจอเครื่องเกมพกพา ผ่านถนนในเมือง เขตโรงเรียน และทางหลวงชนบท โดยมีตำรวจจราจรชื่อหมวดใจดีคอยอธิบายกฎในกล่องข้อความ ต้องหยุดไฟแดง หยุดให้คนข้ามทางม้าลาย ขี่ชิดซ้าย ไม่แซงเส้นทึบ หยุดที่ป้ายหยุดและทางรถไฟ มีแบบทดสอบป้ายจราจรและคะแนน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap"><h1>ขี่ดีมีแต้ม</h1><p>เกมพิกเซลสอนกฎจราจรไทย ขี่มอเตอร์ไซค์ตะลุยถนนไทยไปกับหมวดใจดี ตำรวจจราจรผู้คอยสอนกฎทุกครั้งที่พลาด</p>
+<nav class="hnav" aria-label="หน้าอื่น"><button type="button" class="hbtn" data-page="pmedals"><span class="medal"></span>เหรียญและดาว <small id="mbadge"></small></button><button type="button" class="hbtn" data-page="pstats">สถิติสำหรับงานวิจัย</button></nav></header>
+<main class="wrap">
+<section>
+<div class="console">
+<div class="bezel">
+<div id="hud"><div class="lv" id="lvname">ขี่ดีมีแต้ม</div><div id="hearts">♥♥♥</div><div id="score">0</div><div class="bar"><b id="prog"></b></div></div>
+<div class="view">
+<canvas id="cv" width="180" height="300" aria-label="ฉากถนนในเกม"></canvas>
+<div id="speedo"><div id="spd">0</div><small>กม./ชม.</small><div id="lim" title="ความเร็วสูงสุดที่ป้ายกำหนด">50</div></div>
+<button id="lbtn" type="button" hidden aria-pressed="false">ไฟ</button><button id="sbtn" type="button" aria-pressed="true" aria-label="เปิดปิดเสียง">เสียง</button><button id="pbtn" type="button">พัก</button>
+<button id="tstart" type="button"><span class="tri" aria-hidden="true">▶</span>เริ่มเล่น<small>กด Enter หรือปุ่ม A</small></button>
+<div id="cd" aria-live="polite"></div>
+<div id="ov"></div>
+<div id="mdl" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="brand"><span class="led"></span>KHIDEE PX-1</div>
+<div id="pad">
+<div class="dpad">
+<button type="button" class="u" data-k="up" aria-label="เร่ง">▲</button>
+<button type="button" class="l" data-k="l" aria-label="เปลี่ยนเลนไปทางซ้าย">◀</button>
+<span></span>
+<button type="button" class="r" data-k="r" aria-label="เปลี่ยนเลนไปทางขวา">▶</button>
+<button type="button" class="d" data-k="dn" aria-label="เบรก">▼</button>
+</div>
+<div class="ab"><div><button type="button" class="b" data-k="dn" aria-label="เบรก">B</button>เบรก</div><div><button type="button" class="a" data-k="up" aria-label="เร่ง">A</button>เร่ง</div></div>
+</div>
+</div>
+</section>
+<aside>
+<div class="win wk"><h2>วิธีเล่น</h2>
+<div class="wsc">
+<div class="keys">
+<span><kbd>↑</kbd> <kbd>W</kbd></span><span>กดค้างเพื่อเร่ง ปล่อยแล้วรถจะค่อยๆ ช้าลง</span>
+<span><kbd>↓</kbd> <kbd>S</kbd> <kbd>เว้นวรรค</kbd></span><span>เบรก</span>
+<span><kbd>←</kbd> <kbd>→</kbd></span><span>เปลี่ยนเลน</span>
+<span><kbd>P</kbd> <kbd>Esc</kbd></span><span>พักเกม</span>
+<span><kbd>M</kbd></span><span>เปิดหรือปิดเสียงเพลงและเอฟเฟกต์</span>
+<span><kbd>L</kbd></span><span>เปิดหรือปิดไฟหน้า ใช้ในด่านพิเศษกลางคืน</span>
+</div>
+<p class="note">บนมือถือใช้ปุ่มบนเครื่องเกม ทำผิดกฎจะเสียหัวใจ 1 ดวง หัวใจหมดต้องเริ่มด่านใหม่</p>
+</div>
+</div>
+<div class="win wr"><h2>กฎที่ได้เรียน</h2><ul class="rules" id="rules"></ul></div>
+</aside>
+</main>
+
+<section class="page wrap" id="pmedals" hidden>
+<div class="ptop"><button type="button" class="hbtn" data-back>◀ กลับไปที่เกม</button><h2 tabindex="-1">เหรียญและดาว</h2></div>
+<div class="pgrid">
+<div class="win"><h2>ดาวแต่ละด่าน</h2><div id="lvls"></div><p class="note" id="best"></p></div>
+<div class="win"><h2>สีรถและหมวกที่ปลดล็อก</h2><p class="note" id="skinsum"></p><p class="note">เลือกสีได้ที่ปุ่ม เลือกสีรถและหมวก ในหน้าแรกของเกม</p></div>
+</div>
+<div class="win" style="margin-top:18px"><h2>เหรียญรางวัล <span id="mcount" class="note"></span></h2><div class="mlist big" id="medals"></div></div>
+</section>
+<section class="page wrap" id="pstats" hidden>
+<div class="ptop"><button type="button" class="hbtn" data-back>◀ กลับไปที่เกม</button><h2 tabindex="-1">สถิติสำหรับงานวิจัย</h2></div>
+<div class="win" id="statwin"><div id="stats"></div>
+<div class="sbtns"><button type="button" class="btn" data-sact="pre">แบบทดสอบก่อนเล่น</button><button type="button" class="btn" data-sact="post">แบบทดสอบหลังเล่น</button><button type="button" class="btn alt" data-sact="csv">ดูข้อมูลทั้งหมดแบบ CSV</button><button type="button" class="btn alt" data-sact="reset">ล้างสถิติ</button></div>
+<textarea id="csv" hidden readonly aria-label="ข้อมูลสถิติแบบ CSV"></textarea>
+<p class="note">ข้อมูลเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ถ้าใช้เก็บผลวิจัย ให้ผู้เล่นหนึ่งคนต่อหนึ่งเครื่อง ทำแบบทดสอบก่อนเล่น เล่นเกม แล้วทำแบบทดสอบหลังเล่น จากนั้นคัดลอกข้อมูล CSV ไปเก็บ</p></div>
+</section>
+<script src="game.js"></script>
+</body>
+</html>
